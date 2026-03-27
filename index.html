@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Álbum da Copa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <h1>Álbum da Copa</h1>
+    <div class="menu" onclick="toggleMenu()">☰</div>
+    <nav id="menuDropdown" class="menu-dropdown">
+      <a href="login.html">Sair</a>
+      <a href="#" onclick="showScreen('home')">Início</a>
+      <a href="#" onclick="showScreen('trades')">Trocas</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Tela Inicial -->
+    <section id="home" class="screen">
+      <div class="banner">
+        <h2>Bem-vindo ao Álbum da Copa!</h2>
+        <p>Complete sua coleção e troque figurinhas com amigos</p>
+      </div>
+
+      <h2>Cartas em Destaque</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <img src="https://via.placeholder.com/150" alt="Jogador">
+          <p><strong>Jogador 1</strong><br><em>Brasil</em></p>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/150" alt="Jogador">
+          <p><strong>Jogador 2</strong><br><em>Argentina</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de Trocas -->
+    <section id="trades" class="screen hidden">
+      <h2>Trocas Solicitadas</h2>
+      <div class="trade">
+        <p>Henrique quer trocar Neymar 2026</p>
+        <button>Aceitar</button>
+        <button>Recusar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Álbum da Copa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="screen">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Usuário" required>
+      <input type="password" id="password" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginForm = document.getElementById("loginForm");
+      loginForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        // Aqui você poderia validar usuário/senha
+        window.location.href = "index.html"; // redireciona para tela principal
+      });
+    });
+  </script>
+</body>
+</html>
