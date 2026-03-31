@@ -1,53 +1,55 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Álbum da Copa</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- Topbar -->
+<body class="page-main">
   <header class="topbar">
-    <h1>Álbum da Copa</h1>
-    <div class="menu" onclick="toggleMenu()">☰</div>
-    <nav id="menuDropdown" class="menu-dropdown">
-      <a href="login.html">Sair</a>
-      <a href="#" onclick="showScreen('home')">Início</a>
-      <a href="#" onclick="showScreen('trades')">Trocas</a>
-    </nav>
+    <div class="left">
+      <button id="menu-btn" class="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="logo-text">Álbum da Copa</div>
+    </div>
+
+    <div class="right">
+      <button class="icon-btn" aria-label="Notificações">🔔</button>
+      <div class="avatar">H</div>
+    </div>
   </header>
 
-  <main>
-    <!-- Tela Inicial -->
-    <section id="home" class="screen">
-      <div class="banner">
-        <h2>Bem-vindo ao Álbum da Copa!</h2>
-        <p>Complete sua coleção e troque figurinhas com amigos</p>
-      </div>
+  
+  <div id="overlay" class="overlay hidden"></div>
 
-      <h2>Cartas em Destaque</h2>
-      <div class="cards-grid">
-        <div class="card">
-          <img src="https://via.placeholder.com/150" alt="Jogador">
-          <p><strong>Jogador 1</strong><br><em>Brasil</em></p>
-        </div>
-        <div class="card">
-          <img src="https://via.placeholder.com/150" alt="Jogador">
-          <p><strong>Jogador 2</strong><br><em>Argentina</em></p>
-        </div>
-      </div>
-    </section>
+  <nav id="sidebar" class="sidebar hidden" aria-hidden="true">
+    <div class="sidebar-header">
+      <strong>Menu</strong>
+    </div>
+    <ul class="nav-list">
+      <li data-section="destaques">Destaques</li>
+      <li data-section="album">Meu Álbum</li>
+      <li data-section="trocas">Trocas</li>
+      <li data-section="ranking">Ranking</li>
+      <li data-section="config">Configurações</li>
+      <li id="logout">Sair</li>
+    </ul>
+  </nav>
 
-    <!-- Tela de Trocas -->
-    <section id="trades" class="screen hidden">
-      <h2>Trocas Solicitadas</h2>
-      <div class="trade">
-        <p>Henrique quer trocar Neymar 2026</p>
-        <button>Aceitar</button>
-        <button>Recusar</button>
-      </div>
+  <main id="content" class="content">
+    <section id="destaques" class="card">
+      <h2>Figurinhas em Destaque</h2>
+      <div class="figurinhas"></div>
     </section>
   </main>
+
+
+  <!-- grid do álbum -->
+  <div id="album-grid" class="figurinhas"></div>
+</section>
+
 
   <script src="script.js"></script>
 </body>
