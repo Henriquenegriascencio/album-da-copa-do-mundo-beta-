@@ -1,28 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Login - Álbum da Copa</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <section id="login" class="screen">
-    <h2>Login</h2>
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Usuário" required>
-      <input type="password" id="password" placeholder="Senha" required>
-      <button type="submit">Entrar</button>
-    </form>
-  </section>
+<body class="page-login">
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo-circle">⚽</div>
+        <h1>Álbum da Copa</h1>
+      </div>
+
+      <label class="field">
+        <input id="user" type="text" placeholder="Usuário" />
+      </label>
+
+      <label class="field">
+        <input id="password" type="password" placeholder="Senha" />
+      </label>
+
+      <button id="login-btn" class="btn-primary">Entrar</button>
+      <p class="muted">Use qualquer usuário/senha para testar</p>
+    </div>
+  </main>
 
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const loginForm = document.getElementById("loginForm");
-      loginForm.addEventListener("submit", function(e) {
-        e.preventDefault();
-        // Aqui você poderia validar usuário/senha
-        window.location.href = "index.html"; // redireciona para tela principal
-      });
+    document.getElementById('login-btn').addEventListener('click', function () {
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('password').value.trim();
+      if (!u || !p) {
+        alert('Preencha usuário e senha');
+        return;
+      }
+      window.location.href = 'index.html';
     });
   </script>
 </body>
